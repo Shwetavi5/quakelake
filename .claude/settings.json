@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pytest:*)",
+      "Bash(ruff check:*)",
+      "Bash(ruff format:*)",
+      "Bash(cfn-lint:*)"
+    ],
+    "ask": [
+      "Bash(python scripts/deploy.py:*)",
+      "Bash(python scripts/destroy.py:*)",
+      "Bash(aws:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(~/.aws/**)"
+    ]
+  }
+}
