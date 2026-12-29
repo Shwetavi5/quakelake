@@ -10,12 +10,15 @@ STACK = "quakelake"
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--region", default="us-west-2")
+    parser.add_argument("--region", help="default: the region in your AWS profile")
     args = parser.parse_args()
     session = boto3.Session(region_name=args.region)
+    region = session.region_name
+    if not region:
+        raise SystemExit("No region set. Add --region, for example --region us-east-2")
     account = session.client("sts").get_caller_identity()["Account"]
-    data_bucket = f"{STACK}-data-{account}-{args.region}"
-    code_bucket = f"{STACK}-code-{account}-{args.region}"
+    data_bucket = f"{STACK}-data-{account}-{region}"
+    code_bucket = f"{STACK}-code-{account}-{region}"
 
     print(f"This permanently deletes the stack '{STACK}' and these buckets with their files:")
     print(f"  {data_bucket}\n  {code_bucket}")

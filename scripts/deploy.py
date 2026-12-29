@@ -121,9 +121,11 @@ def deploy_stack(session, parameters: dict) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--email", required=True, help="for failure and budget alerts")
-    parser.add_argument("--region", default="us-west-2")
+    parser.add_argument("--region", help="default: the region in your AWS profile")
     args = parser.parse_args()
     session = boto3.Session(region_name=args.region)
+    if not session.region_name:
+        raise SystemExit("No region set. Add --region, for example --region us-east-2")
     bucket = ensure_code_bucket(session)
     key = upload_code(session, bucket)
     outputs = deploy_stack(

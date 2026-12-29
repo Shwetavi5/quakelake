@@ -40,13 +40,14 @@ Needs Python 3.13.
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
-pytest -q
+python -m pytest -q
 python -m quakelake.cli --start 2026-11-01 --end 2026-11-30 --target ./data
 ```
 
 ## Deploy to AWS
 
-Needs AWS credentials on your computer (`aws configure`).
+Needs the AWS CLI, signed in with `aws login`. That gives temporary credentials, so there are
+no access keys to store.
 
 ```bash
 python scripts/deploy.py --email you@example.com

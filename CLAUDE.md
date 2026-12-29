@@ -6,7 +6,7 @@ so prefer simple code and explain the reason for each change.
 
 ## Commands
 
-- Tests: `pytest -q`
+- Tests: `python -m pytest -q`
 - Lint: `ruff check . && ruff format --check . && cfn-lint infra/template.yaml`
 - Local run: `python -m quakelake.cli --start 2026-11-01 --end 2026-11-02 --target ./data`
 - Deploy: `python scripts/deploy.py --email ADDRESS`

@@ -92,7 +92,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--start", type=month, required=True, help="YYYY-MM")
     parser.add_argument("--end", type=month, required=True, help="YYYY-MM")
-    parser.add_argument("--region", default="us-west-2")
+    parser.add_argument("--region", help="default: the region in your AWS profile")
     parser.add_argument("--runs", type=int, default=3)
     args = parser.parse_args()
     athena = boto3.client("athena", region_name=args.region)
