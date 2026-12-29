@@ -20,6 +20,18 @@ flowchart LR
 **Stack:** Python, S3, Lambda, Glue Data Catalog, Athena, EventBridge, CloudWatch,
 SNS, IAM, CloudFormation, GitHub Actions
 
+## Results
+
+Measured on AWS with 129,968 seismic events from January to November 2026:
+
+| Table | Data scanned | Engine time |
+|---|---:|---:|
+| Raw gzipped JSON | 11.31 MB | 1,193 ms |
+| Partitioned Parquet | 1.20 MB | 511 ms |
+
+For the same question and the same answer, Parquet scanned **89.4% less data**.
+[How it was measured](docs/benchmark.md).
+
 ## Design choices
 
 | Choice | Reason |
